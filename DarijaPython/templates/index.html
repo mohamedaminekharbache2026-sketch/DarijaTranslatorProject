@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Darija Translator - Python</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-icon">د</div>
+
+            <div>
+                <h2>Darija Translator</h2>
+                <span>Moroccan Arabic AI Translator</span>
+            </div>
+
+        </div>
+
+        <div class="ai-badge">
+            ✦ AI Powered
+        </div>
+
+    </header>
+
+
+    <main class="main-content">
+
+        <!-- Présentation -->
+        <section class="hero">
+
+            <span class="flag">🇲🇦</span>
+
+            <h1>Break language barriers</h1>
+
+            <p>
+                Translate your text into natural Moroccan Darija.
+            </p>
+
+        </section>
+
+
+        <!-- Traducteur -->
+        <section class="translator-card">
+
+            <form method="POST" id="translateForm">
+
+                <div class="section-title">
+
+                    <label for="text">Source text</label>
+
+                    <span>English / French / Other</span>
+
+                </div>
+
+
+                <textarea
+                        id="text"
+                        name="text"
+                        placeholder="Write or paste your text here..."
+                        required
+                >{{ source_text }}</textarea>
+
+
+                <div class="actions">
+
+                    <span class="hint">
+                        Enter your text to translate
+                    </span>
+
+                    <button
+                            type="submit"
+                            class="translate-btn"
+                            id="translateBtn"
+                    >
+                        ✦ Translate to Darija
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- Message d'erreur -->
+            {% if error %}
+
+            <div class="error">
+                ⚠ {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <!-- Résultat -->
+            {% if translation %}
+
+            <div class="translation-section">
+
+                <div class="section-title">
+
+                    <label>Darija translation</label>
+
+                    <span class="completed">
+                        ● Completed
+                    </span>
+
+                </div>
+
+
+                <div
+                        class="translation-result"
+                        id="translation"
+                        dir="auto"
+                >{{ translation }}</div>
+
+
+                <div class="result-actions">
+
+                    <button
+                            type="button"
+                            onclick="copyText()"
+                    >
+                        📋 Copy
+                    </button>
+
+                    <button
+                            type="button"
+                            onclick="speakText()"
+                    >
+                        🔊 Listen
+                    </button>
+
+                    <button
+                            type="button"
+                            onclick="stopSpeech()"
+                    >
+                        ⏹ Stop
+                    </button>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Pied de page -->
+        <footer>
+
+            <p>Darija Translator © 2026</p>
+
+            <span>
+                Powered by Python Flask · Java REST API · Gemini
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

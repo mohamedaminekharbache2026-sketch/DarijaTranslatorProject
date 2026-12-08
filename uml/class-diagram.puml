@@ -1,0 +1,115 @@
+
+@startuml
+
+title DarijaTranslator - Client Applications Class Diagram
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "Chrome Extension - Manifest V3" {
+
+    class BackgroundJS {
+        + onInstalled()
+        + onContextMenuClicked()
+        + openSidePanel()
+    }
+
+    class ContentJS {
+        + getSelectedText() : String
+        + sendSelectedText()
+    }
+
+    class SidePanelJS {
+        - apiUrl : String
+        + translateText(text : String)
+        + displayTranslation(result : String)
+        + copyTranslation()
+    }
+
+    class SidePanelHTML {
+        + textInput
+        + translateButton
+        + resultArea
+    }
+
+    BackgroundJS --> ContentJS
+    SidePanelHTML --> SidePanelJS
+    SidePanelJS --> BackgroundJS
+}
+
+package "PHP Client" {
+
+    class PHPTranslator {
+        - apiUrl : String
+        + translate(text : String) : String
+        + sendRequest(text : String) : String
+        + displayResult(result : String)
+    }
+
+    class PHPInterface {
+        + translationForm()
+        + showTranslation()
+    }
+
+    PHPInterface --> PHPTranslator
+}
+
+package "Python Client" {
+
+    class PythonTranslator {
+        - apiUrl : String
+        + translate(text : String) : String
+        + sendRequest(text : String) : String
+        + displayResult(result : String)
+    }
+
+    class PythonInterface {
+        + showForm()
+        + showTranslation()
+    }
+
+    PythonInterface --> PythonTranslator
+}
+
+package "Java REST Backend" {
+    class TranslatorResource
+    class TranslatorService
+    class GeminiClient
+
+    TranslatorResource --> TranslatorService
+    TranslatorService --> GeminiClient
+}
+
+SidePanelJS --> TranslatorResource : HTTP POST
+PHPTranslator --> TranslatorResource : HTTP POST
+PythonTranslator --> TranslatorResource : HTTP POST
+
+@enduml
+package "Clients" {
+
+    class ChromeExtension {
+        +selectText()
+        +translateText()
+        +displayTranslation()
+    }
+
+    class PythonClient {
+        +sendText()
+        +displayTranslation()
+    }
+
+    class PHPClient {
+        +sendText()
+        +displayTranslation()
+    }
+
+    class ReactNativeClient {
+        +sendText()
+        +displayTranslation()
+    }
+}
+
+ChromeExtension --> TranslatorResource : HTTP POST
+PythonClient --> TranslatorResource : HTTP POST
+PHPClient --> TranslatorResource : HTTP POST
+ReactNativeClient --> TranslatorResource : HTTP POST

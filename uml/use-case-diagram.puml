@@ -1,0 +1,33 @@
+
+@startuml
+
+title DarijaTranslator - Use Case Diagram
+
+left to right direction
+
+actor User
+
+rectangle "DarijaTranslator System" {
+
+    usecase "Login" as UC1
+    usecase "Enter Text" as UC2
+    usecase "Translate Text" as UC3
+    usecase "Display Darija Translation" as UC4
+    usecase "Copy Translation" as UC5
+    usecase "Read Translation Aloud" as UC6
+    usecase "Speech Translation" as UC7
+    usecase "View Translation History" as UC8
+
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC5
+User --> UC6
+User --> UC7
+User --> UC8
+
+UC3 ..> UC4 : <<include>>
+
+@enduml

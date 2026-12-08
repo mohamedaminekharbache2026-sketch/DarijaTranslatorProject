@@ -1,0 +1,66 @@
+
+@startuml
+
+title DarijaTranslator - Complete Deployment Diagram
+
+skinparam componentStyle rectangle
+
+node "User Computer" {
+
+    node "Google Chrome" {
+        artifact "Chrome Extension\nManifest V3" as ChromeExtension
+        artifact "Side Panel" as SidePanel
+        artifact "Background Service Worker" as Background
+        artifact "Content Script" as Content
+    }
+
+    node "PHP Environment" {
+        artifact "PHP Client Application" as PHPClient
+        artifact "PHP Web Interface" as PHPUI
+    }
+
+    node "Python Environment" {
+        artifact "Python Client Application" as PythonClient
+        artifact "Python Interface" as PythonUI
+    }
+}
+
+node "Mobile Device" {
+    artifact "React Native Application" as MobileClient
+}
+
+cloud "Internet" as Internet
+
+node "Application Server - WildFly" {
+
+    artifact "DarijaTranslatorf.war" as WAR
+
+    component "TranslatorResource" as Resource
+    component "TranslatorService" as Service
+    component "GeminiClient" as Gemini
+
+    WAR --> Resource
+    Resource --> Service
+    Service --> Gemini
+}
+
+cloud "Google Cloud" {
+    component "Gemini API" as GeminiAPI
+}
+
+ChromeExtension --> SidePanel
+ChromeExtension --> Background
+ChromeExtension --> Content
+
+SidePanel --> Internet
+PHPClient --> Internet
+PHPUI --> PHPClient
+PythonClient --> Internet
+PythonUI --> PythonClient
+MobileClient --> Internet
+
+Internet --> Resource : REST API / HTTP POST
+
+Gemini --> GeminiAPI : HTTPS / JSON
+
+@enduml

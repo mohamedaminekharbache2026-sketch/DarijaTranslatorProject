@@ -1,0 +1,83 @@
+
+@startuml
+
+title DarijaTranslator - Client Translation Sequence
+
+actor User
+
+participant "Chrome Extension" as Chrome
+participant "PHP Client" as PHP
+participant "Python Client" as Python
+participant "TranslatorResource" as Resource
+participant "TranslatorService" as Service
+participant "GeminiClient" as Gemini
+participant "Google Gemini API" as API
+
+alt Chrome Extension
+
+    User -> Chrome : Select text
+    User -> Chrome : Click Translate
+    Chrome -> Resource : POST /api/translator/translate
+
+else PHP Client
+
+    User -> PHP : Enter text
+    User -> PHP : Click Translate
+    PHP -> Resource : POST /api/translator/translate
+
+else Python Client
+
+    User -> Python : Enter text
+    User -> Python : Click Translate
+    Python -> Resource : POST /api/translator/translate
+
+end
+
+Resource -> Resource : Validate request
+
+Resource -> Service : translate(text)
+
+Service -> Gemini : generateTranslation(text)
+
+Gemini -> API : HTTPS generateContent
+
+API --> Gemini : Darija translation
+
+Gemini --> Service : Translation result
+
+Service --> Resource : Translation result
+
+Resource --> Chrome : JSON response
+Resource --> PHP : JSON response
+Resource --> Python : JSON response
+
+@enduml
+@startuml
+
+title Darija Translator - Sequence Diagram
+
+actor User
+
+participant "Chrome Extension" as Chrome
+participant "Python Client" as Python
+participant "PHP Client" as PHP
+participant "React Native App" as Mobile
+
+participant "TranslatorResource" as API
+participant "TranslatorService" as Service
+participant "GeminiClient" as Gemini
+participant "Google Gemini API" as AI
+
+User -> Chrome : Select text
+Chrome -> API : POST /translator/translate
+
+API -> Service : translate(text)
+Service -> Gemini : generateTranslation(text)
+Gemini -> AI : Send translation request
+AI --> Gemini : Darija translation
+Gemini --> Service : Translation
+Service --> API : Result
+API --> Chrome : JSON response
+Chrome --> User : Display translation
+
+@enduml
